@@ -1,17 +1,17 @@
-const mongoose = require('mongooose');
+const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
-const userScema = new mongoose.Schema({
+const userSchema = new mongoose.Schema({
     fullname:{
         firstname:{
             type:String,
             required:true,
             minlength:[3,'first name must be atleast three characters'],
         },
-       firstname:{
+       lastname:{
             type:String,
-            minlength:[3,'first name must be atleast three characters'],
+            minlength:[3,'last name must be atleast three characters'],
         }
     
     },
@@ -32,7 +32,7 @@ const userScema = new mongoose.Schema({
 })
 
 userSchema.methods.generateAuthToken = function(){
-    const token = jwt.sign({_id:this._id},process.env.JWT-SECRET);
+    const token = jwt.sign({_id:this._id},process.env.JWT_SECRET);
     return token;
 }
 
